@@ -125,6 +125,48 @@
       }
     },
     {
+      "nombre": "Explosión de sardinas",
+      "sistema": {
+        "caja": {
+          "ancho": 500,
+          "alto": 450,
+          "profundidad": 500
+        },
+        "fitoplancton": {
+          "densidadMaxima": 0.8,
+          "ratioAparicionPorcentaje": 100,
+          "tasaBase": 0.5,
+          "minEnergia": 20,
+          "maxEnergia": 35
+        }
+      },
+      "especies": [
+        {
+          "nombre": "Sardina del Pacifico (Sardinops sagax)",
+          "color": [170, 195, 210],
+          "nivelTrofico": 2.5,
+          "espectroTrofico": [1, 2],
+          "tamano": 1,
+          "radioPercepcion": 300,
+          "velocidadBase": 2,
+          "velocidadRafaga": 4.8,
+          "energiaMaxima": 100,
+          "energiaInicial": 100,
+          "umbralHambre": 70,
+          "umbralReproduccion": 55,
+          "eficienciaAsimilacion": 0.7,
+          "costoMetabolicoBase": 0.12,
+          "costoLocomocion": 0.025
+        }
+      ],
+      "poblacion": {
+        "Sardina del Pacifico (Sardinops sagax)": {
+          "bancos": 1,
+          "individuosPorBanco": 24
+        }
+      }
+    },
+    {
       "nombre": "Cinco colores",
       "sistema": {
         "caja": {

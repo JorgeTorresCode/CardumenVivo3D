@@ -5,7 +5,7 @@ let acumulado = 0;
 let pasosSimulados = 0;
 let botonAvanzar;
 let panel;
-let escenarioListo = false;
+let escenarioInicial;
 
 function setup() {
     const acuario = document.getElementById("acuario");
@@ -13,7 +13,13 @@ function setup() {
     crearControlesSimulacion();
     panel = new PanelPoblacion();
     FishDrawer.inicializarGeometrias();
+    window.addEventListener("keydown", manejarAtajo);
     cargarSimulacion();
+}
+
+function manejarAtajo(evento) {
+    if (!escenarioInicial || evento.repeat || evento.ctrlKey || evento.metaKey || evento.altKey) return;
+    if (evento.key.toLowerCase() === "r") reiniciarEscenario(escenarioInicial);
 }
 
 function crearControlesSimulacion() {
@@ -27,7 +33,7 @@ function crearControlesSimulacion() {
     controlVelocidad.style("border-color", "#4fb3bf");
     const etiquetaVelocidad = createElement("label", "Velocidad 1×").parent(controlVelocidad);
     etiquetaVelocidad.attribute("for", "velocidad-simulacion");
-    const sliderVelocidad = createSlider(1, 3, velocidadSimulacion, 0.5).parent(controlVelocidad);
+    const sliderVelocidad = createSlider(1, 5, velocidadSimulacion, 0.5).parent(controlVelocidad);
     sliderVelocidad.id("velocidad-simulacion");
     sliderVelocidad.style("width", "100%");
     sliderVelocidad.style("display", "block");
@@ -46,7 +52,7 @@ function crearControlesSimulacion() {
     botonAvanzar.style("cursor", "pointer");
     botonAvanzar.attribute("disabled", "");
     botonAvanzar.mouseClicked(() => {
-        if (!escenarioListo) return;
+        if (fishSystem === null) return;
         botonAvanzar.attribute("disabled", "");
         try {
             for (let i = 0; i < 3600; i++) {
@@ -73,15 +79,22 @@ async function cargarSimulacion() {
             console.warn("La configuracion guardada no es valida; se usan los valores por defecto.");
             config = await Configuracion.cargarArchivos();
         }
-        fishSystem = crearSistema(config, esquema);
-        panel.registrar(0, fishSystem.obtenerPoblaciones());
+        const escenario = { config, esquema };
+        reiniciarEscenario(escenario);
+        escenarioInicial = escenario;
         document.getElementById("estado").hidden = true;
-        escenarioListo = true;
         botonAvanzar.removeAttribute("disabled");
     } catch (error) {
         document.getElementById("estado").textContent = "No se pudo cargar la configuración.";
         console.error("No se pudo cargar la configuracion:", error);
     }
+}
+
+function reiniciarEscenario({ config, esquema }) {
+    fishSystem = crearSistema(config, esquema);
+    acumulado = 0;
+    pasosSimulados = 0;
+    panel.registrar(0, fishSystem.obtenerPoblaciones());
 }
 
 function crearSistema(config, esquema) {
@@ -115,7 +128,7 @@ function draw() {
     }
 
     // Recuperar como maximo 0.1 s tras una pausa; descartar el exceso.
-    if (escenarioListo) acumulado += Math.min(Math.max(0, deltaTime / 1000), 0.1) * velocidadSimulacion;
+    acumulado += Math.min(Math.max(0, deltaTime / 1000), 0.1) * velocidadSimulacion;
     while (acumulado >= paso) {
         fishSystem.simular(paso);
         pasosSimulados++;
@@ -131,6 +144,7 @@ function draw() {
 
     push();
     stroke(255, 100);
+    strokeWeight(2);
     noFill();
     box(fishSystem.ancho, fishSystem.alto, fishSystem.depth);
     pop();
