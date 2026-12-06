@@ -243,14 +243,39 @@ class FishSystem3D {
         let velocidadBase = p5.Vector.random3D();
         velocidadBase.mult(2);
 
-        for (let i = 0; i < count; i++) {
-            let x = centroX + random(-dispersionX, dispersionX);
-            let y = centroY + random(-dispersionY, dispersionY);
-            let z = centroZ + random(-dispersionZ, dispersionZ);
+        // Para que los peces no nazcan encimados: distancia minima entre centros
+        // proporcional al radio del pez (Fish.r = 15 * tamano). Si no hay lugar
+        // libre tras varios intentos, el banco se abre un poco mas.
+        let distanciaMinima = 1.3 * 15 * especie.tamano;
+        let posiciones = [];
 
-            let pez = new Fish(x, y, z, especie);
+        for (let i = 0; i < count; i++) {
+            let posicion;
+            let intentos = 0;
+            do {
+                posicion = createVector(
+                    this.limitarALaCaja(centroX + random(-dispersionX, dispersionX), this.ancho),
+                    this.limitarALaCaja(centroY + random(-dispersionY, dispersionY), this.alto),
+                    this.limitarALaCaja(centroZ + random(-dispersionZ, dispersionZ), this.depth)
+                );
+                intentos++;
+                if (intentos % 20 === 0) {
+                    dispersionX *= 1.15;
+                    dispersionY *= 1.15;
+                    dispersionZ *= 1.15;
+                }
+            } while (intentos < 200 && posiciones.some(otra => otra.dist(posicion) < distanciaMinima));
+            posiciones.push(posicion);
+
+            let pez = new Fish(posicion.x, posicion.y, posicion.z, especie);
             pez.speed = velocidadBase.copy().add(p5.Vector.random3D().mult(0.5));
             grupo.addBeing(pez);
         }
+    }
+
+    // Mantiene una coordenada dentro de la caja, dejando un margen de 20
+    limitarALaCaja(valor, dimension) {
+        let limite = Math.max(0, dimension / 2 - 20);
+        return Math.min(Math.max(valor, -limite), limite);
     }
 }

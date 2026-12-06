@@ -291,6 +291,237 @@
           "individuosPorBanco": 4
         }
       }
+    },
+    {
+      "nombre": "Modelo del depredador",
+      "sistema": {
+        "caja": {
+          "ancho": 400,
+          "alto": 400,
+          "profundidad": 400
+        },
+        "fitoplancton": {
+          "densidadMaxima": 0,
+          "ratioAparicionPorcentaje": 0,
+          "tasaBase": 0,
+          "minEnergia": 1,
+          "maxEnergia": 1
+        }
+      },
+      "especies": [
+        {
+          "nombre": "Jurel (Trachurus murphyi)",
+          "color": [90, 110, 150],
+          "nivelTrofico": 3.5,
+          "espectroTrofico": [2, 3],
+          "tamano": 2.5,
+          "radioPercepcion": 0,
+          "velocidadBase": 0,
+          "velocidadRafaga": 0,
+          "energiaMaxima": 125,
+          "energiaInicial": 100,
+          "umbralHambre": 0,
+          "umbralReproduccion": 125,
+          "eficienciaAsimilacion": 0.8,
+          "costoMetabolicoBase": 0,
+          "costoLocomocion": 0
+        }
+      ],
+      "poblacion": {
+        "Jurel (Trachurus murphyi)": {
+          "bancos": 1,
+          "individuosPorBanco": 7
+        }
+      }
+    },
+    {
+      "nombre": "Persecución en el cardumen",
+      "sistema": {
+        "caja": {
+          "ancho": 1400,
+          "alto": 800,
+          "profundidad": 1400
+        },
+        "fitoplancton": {
+          "densidadMaxima": 0.03,
+          "ratioAparicionPorcentaje": 50,
+          "tasaBase": 0.08,
+          "minEnergia": 1,
+          "maxEnergia": 10
+        }
+      },
+      "especies": [
+        {
+          "nombre": "Sardina del Pacifico (Sardinops sagax)",
+          "color": [170, 195, 210],
+          "nivelTrofico": 2.5,
+          "espectroTrofico": [1, 2],
+          "tamano": 1,
+          "radioPercepcion": 160,
+          "velocidadBase": 1.6,
+          "velocidadRafaga": 4.5,
+          "energiaMaxima": 100,
+          "energiaInicial": 75,
+          "umbralHambre": 50,
+          "umbralReproduccion": 100,
+          "eficienciaAsimilacion": 0.7,
+          "costoMetabolicoBase": 0.05,
+          "costoLocomocion": 0.01
+        },
+        {
+          "nombre": "Jurel (Trachurus murphyi)",
+          "color": [90, 110, 150],
+          "nivelTrofico": 3.5,
+          "espectroTrofico": [2, 3],
+          "tamano": 2.5,
+          "radioPercepcion": 700,
+          "velocidadBase": 1.8,
+          "velocidadRafaga": 4.6,
+          "energiaMaxima": 150,
+          "energiaInicial": 80,
+          "umbralHambre": 110,
+          "umbralReproduccion": 150,
+          "eficienciaAsimilacion": 0.5,
+          "costoMetabolicoBase": 1.0,
+          "costoLocomocion": 0.02
+        }
+      ],
+      "poblacion": {
+        "Sardina del Pacifico (Sardinops sagax)": {
+          "bancos": 1,
+          "individuosPorBanco": 25
+        },
+        "Jurel (Trachurus murphyi)": {
+          "bancos": 1,
+          "individuosPorBanco": 1
+        }
+      }
+    },
+    {
+      "nombre": "Ciclo de energía",
+      "sistema": {
+        "caja": {
+          "ancho": 900,
+          "alto": 600,
+          "profundidad": 900
+        },
+        "fitoplancton": {
+          "densidadMaxima": 0.12,
+          "ratioAparicionPorcentaje": 80,
+          "tasaBase": 0.12,
+          "minEnergia": 2,
+          "maxEnergia": 30
+        }
+      },
+      "especies": [
+        {
+          "nombre": "Sardina del Pacifico (Sardinops sagax)",
+          "color": [170, 195, 210],
+          "nivelTrofico": 2.5,
+          "espectroTrofico": [1, 2],
+          "tamano": 1,
+          "radioPercepcion": 250,
+          "velocidadBase": 1.6,
+          "velocidadRafaga": 4.5,
+          "energiaMaxima": 100,
+          "energiaInicial": 60,
+          "umbralHambre": 75,
+          "umbralReproduccion": 85,
+          "eficienciaAsimilacion": 0.7,
+          "costoMetabolicoBase": 0.6,
+          "costoLocomocion": 0.025
+        }
+      ],
+      "poblacion": {
+        "Sardina del Pacifico (Sardinops sagax)": {
+          "bancos": 2,
+          "individuosPorBanco": 6
+        }
+      }
+    },
+    {
+      "nombre": "Muerte por inanición",
+      "sistema": {
+        "caja": {
+          "ancho": 1200,
+          "alto": 700,
+          "profundidad": 1200
+        },
+        "fitoplancton": {
+          "densidadMaxima": 0,
+          "ratioAparicionPorcentaje": 0,
+          "tasaBase": 0,
+          "minEnergia": 1,
+          "maxEnergia": 1
+        }
+      },
+      "especies": [
+        {
+          "nombre": "Sardina del Pacifico (Sardinops sagax)",
+          "color": [170, 195, 210],
+          "nivelTrofico": 2.5,
+          "espectroTrofico": [1, 2],
+          "tamano": 1,
+          "radioPercepcion": 150,
+          "velocidadBase": 1.5,
+          "velocidadRafaga": 4,
+          "energiaMaxima": 55,
+          "energiaInicial": 30,
+          "umbralHambre": 20,
+          "umbralReproduccion": 55,
+          "eficienciaAsimilacion": 0.7,
+          "costoMetabolicoBase": 0.8,
+          "costoLocomocion": 0.025
+        },
+        {
+          "nombre": "Damisela azul (Chrysiptera cyanea)",
+          "color": [34, 123, 255],
+          "nivelTrofico": 2.5,
+          "espectroTrofico": [1, 2],
+          "tamano": 0.68,
+          "radioPercepcion": 150,
+          "velocidadBase": 1.5,
+          "velocidadRafaga": 4,
+          "energiaMaxima": 59,
+          "energiaInicial": 38,
+          "umbralHambre": 20,
+          "umbralReproduccion": 59,
+          "eficienciaAsimilacion": 0.88,
+          "costoMetabolicoBase": 0.5,
+          "costoLocomocion": 0.012
+        },
+        {
+          "nombre": "Cirujano amarillo (Zebrasoma flavescens)",
+          "color": [255, 218, 32],
+          "nivelTrofico": 2,
+          "espectroTrofico": [1, 1],
+          "tamano": 1,
+          "radioPercepcion": 150,
+          "velocidadBase": 1.5,
+          "velocidadRafaga": 4,
+          "energiaMaxima": 95,
+          "energiaInicial": 78,
+          "umbralHambre": 20,
+          "umbralReproduccion": 95,
+          "eficienciaAsimilacion": 0.82,
+          "costoMetabolicoBase": 0.6,
+          "costoLocomocion": 0.016
+        }
+      ],
+      "poblacion": {
+        "Sardina del Pacifico (Sardinops sagax)": {
+          "bancos": 1,
+          "individuosPorBanco": 8
+        },
+        "Damisela azul (Chrysiptera cyanea)": {
+          "bancos": 1,
+          "individuosPorBanco": 8
+        },
+        "Cirujano amarillo (Zebrasoma flavescens)": {
+          "bancos": 1,
+          "individuosPorBanco": 8
+        }
+      }
     }
   ]
 }
